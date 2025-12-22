@@ -1,11 +1,341 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Perpustakaan Digital - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body>
-    <h1 class="text-7xl">Nopal anjing</h1>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-[#0B4F7C] text-white shadow-lg">
+        <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <!-- User Profile -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                    <i class="fas fa-user text-[#0B4F7C]"></i>
+                </div>
+                <span class="font-semibold">Name</span>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="flex-1 max-w-xl mx-8">
+                <div class="relative">
+                    <button class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <input 
+                        type="text" 
+                        placeholder="Hinted search text" 
+                        class="w-full py-2 pl-12 pr-12 rounded-full text-gray-800 focus:outline-none focus:ring-2 focus:ring-orange-400"
+                    >
+                    <button class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Settings -->
+            <button class="text-2xl hover:text-orange-400 transition">
+                <i class="fas fa-cog"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-[#0B4F7C] text-white">
+            <nav class="py-6">
+                <!-- Home -->
+                <a href="#" class="block px-6 py-3 hover:bg-[#084261] transition">
+                    Home
+                </a>
+
+                <!-- Your Collection -->
+                <div>
+                    <button class="w-full text-left px-6 py-3 flex items-center justify-between hover:bg-[#084261] transition" onclick="toggleSubmenu('collection')">
+                        <span>Your Collection</span>
+                        <i class="fas fa-chevron-down text-sm" id="collection-icon"></i>
+                    </button>
+                    <div id="collection-submenu" class="bg-[#084261]">
+                        <a href="#" class="block px-12 py-2 hover:bg-[#063450] transition">Dashboard</a>
+                        <a href="#" class="block px-12 py-2 hover:bg-[#063450] transition">Favorite</a>
+                        <a href="#" class="block px-12 py-2 hover:bg-[#063450] transition">Peminjaman</a>
+                        <a href="#" class="block px-12 py-2 hover:bg-[#063450] transition">Pengembalian?</a>
+                    </div>
+                </div>
+
+                <!-- Pengaturan Akun -->
+                <div>
+                    <button class="w-full text-left px-6 py-3 flex items-center justify-between hover:bg-[#084261] transition" onclick="toggleSubmenu('account')">
+                        <span>Pengaturan Akun</span>
+                        <i class="fas fa-chevron-down text-sm" id="account-icon"></i>
+                    </button>
+                    <div id="account-submenu" class="hidden bg-[#084261]">
+                        <a href="#" class="block px-12 py-2 hover:bg-[#063450] transition">Profile</a>
+                        <a href="#" class="block px-12 py-2 hover:bg-[#063450] transition">Settings</a>
+                    </div>
+                </div>
+
+                <!-- Log out -->
+                <a href="#" class="block px-6 py-3 hover:bg-[#084261] transition flex items-center gap-2">
+                    <span>Log out</span>
+                    <i class="fas fa-sign-out-alt"></i>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-8">
+            <!-- Terakhir Dibaca Section -->
+            <section class="mb-12">
+                <h2 class="text-2xl font-bold mb-6 bg-orange-500 text-white py-2 px-6 rounded-full inline-block">
+                    Terakhir Dibaca
+                </h2>
+                
+                <div class="flex gap-6 overflow-x-auto pb-4">
+                    <!-- Book Card 1 -->
+                    <div class="bg-white rounded-lg shadow-md p-4 min-w-[350px] flex gap-4">
+                        <img src="https://via.placeholder.com/120x180" alt="Atomic Habits" class="w-24 h-36 object-cover rounded">
+                        <div class="flex-1">
+                            <h3 class="font-bold text-lg mb-1">Judul Buku</h3>
+                            <div class="flex text-yellow-400 mb-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="text-sm text-gray-600">
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud exercitation ullamco
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Book Card 2 -->
+                    <div class="bg-white rounded-lg shadow-md p-4 min-w-[350px] flex gap-4">
+                        <img src="https://via.placeholder.com/120x180" alt="Hukum Tata Ruang" class="w-24 h-36 object-cover rounded">
+                        <div class="flex-1">
+                            <h3 class="font-bold text-lg mb-1">Judul Buku</h3>
+                            <div class="flex text-yellow-400 mb-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="text-sm text-gray-600">
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud exercitation ullamco
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Book Card 3 -->
+                    <div class="bg-white rounded-lg shadow-md p-4 min-w-[350px] flex gap-4">
+                        <img src="https://via.placeholder.com/120x180" alt="Book" class="w-24 h-36 object-cover rounded">
+                        <div class="flex-1">
+                            <h3 class="font-bold text-lg mb-1">Judul Buku</h3>
+                            <div class="flex text-yellow-400 mb-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="text-sm text-gray-600">
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Collection Books Section -->
+            <section>
+                <h2 class="text-2xl font-bold mb-6 bg-orange-500 text-white py-2 px-6 rounded-full inline-block">
+                    Collection Books
+                </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Book Card -->
+                    <div class="bg-white rounded-lg shadow-md p-4 flex gap-4 hover:shadow-lg transition">
+                        <img src="https://via.placeholder.com/100x140" alt="Komunikasi Bisnis" class="w-20 h-28 object-cover rounded">
+                        <div class="flex-1">
+                            <h3 class="font-semibold mb-1">Judul Buku</h3>
+                            <div class="flex text-yellow-400 text-sm mb-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="text-xs text-gray-600">
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Book Card -->
+                    <div class="bg-white rounded-lg shadow-md p-4 flex gap-4 hover:shadow-lg transition">
+                        <img src="https://via.placeholder.com/100x140" alt="Book" class="w-20 h-28 object-cover rounded">
+                        <div class="flex-1">
+                            <h3 class="font-semibold mb-1">Judul Buku</h3>
+                            <div class="flex text-yellow-400 text-sm mb-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="text-xs text-gray-600">
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Book Card -->
+                    <div class="bg-white rounded-lg shadow-md p-4 flex gap-4 hover:shadow-lg transition">
+                        <img src="https://via.placeholder.com/100x140" alt="Book" class="w-20 h-28 object-cover rounded">
+                        <div class="flex-1">
+                            <h3 class="font-semibold mb-1">Judul Buku</h3>
+                            <div class="flex text-yellow-400 text-sm mb-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="text-xs text-gray-600">
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Book Card -->
+                    <div class="bg-white rounded-lg shadow-md p-4 flex gap-4 hover:shadow-lg transition">
+                        <img src="https://via.placeholder.com/100x140" alt="Book" class="w-20 h-28 object-cover rounded">
+                        <div class="flex-1">
+                            <h3 class="font-semibold mb-1">Judul Buku</h3>
+                            <div class="flex text-yellow-400 text-sm mb-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="text-xs text-gray-600">
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Book Card -->
+                    <div class="bg-white rounded-lg shadow-md p-4 flex gap-4 hover:shadow-lg transition">
+                        <img src="https://via.placeholder.com/100x140" alt="Book" class="w-20 h-28 object-cover rounded">
+                        <div class="flex-1">
+                            <h3 class="font-semibold mb-1">Judul Buku</h3>
+                            <div class="flex text-yellow-400 text-sm mb-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="text-xs text-gray-600">
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Book Card -->
+                    <div class="bg-white rounded-lg shadow-md p-4 flex gap-4 hover:shadow-lg transition">
+                        <img src="https://via.placeholder.com/100x140" alt="Book" class="w-20 h-28 object-cover rounded">
+                        <div class="flex-1">
+                            <h3 class="font-semibold mb-1">Judul Buku</h3>
+                            <div class="flex text-yellow-400 text-sm mb-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="text-xs text-gray-600">
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t mt-12">
+        <div class="container mx-auto px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Logo Section -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">Logo</h3>
+                    <p class="text-gray-600 mb-4">
+                        Ayo luangin sedikit waktu buat baca buku, biar pikiran makin luas dan hati makin tenang.
+                    </p>
+                    <div class="flex gap-4 text-2xl text-gray-600">
+                        <a href="#" class="hover:text-orange-500 transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="hover:text-orange-500 transition"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="hover:text-orange-500 transition"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Information Section -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Information</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><a href="#" class="hover:text-orange-500 transition">Home</a></li>
+                        <li><a href="#" class="hover:text-orange-500 transition">Search</a></li>
+                        <li><a href="#" class="hover:text-orange-500 transition">Dashboard</a></li>
+                        <li><a href="#" class="hover:text-orange-500 transition">Kategori Buku</a></li>
+                        <li><a href="#" class="hover:text-orange-500 transition">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Jam Operasional Section -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Jam Operasional</h3>
+                    <div class="text-gray-600 space-y-2">
+                        <p>Senin-Jumat: 08.00-16.00</p>
+                        <p>Sabtu: 09.00-14.00</p>
+                        <p>Minggu: Tutup</p>
+                        <div class="mt-6">
+                            <p>Jl. Pendidikan No. 12, Bandung</p>
+                            <p>Telp: (022) 1234567</p>
+                            <p>Email: admin@perpustakaan.id</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t mt-8 pt-6 text-center text-gray-600">
+                <p>&copy; 2025 Perpustakaan Digital. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleSubmenu(id) {
+            const submenu = document.getElementById(id + '-submenu');
+            const icon = document.getElementById(id + '-icon');
+            
+            submenu.classList.toggle('hidden');
+            
+            if (submenu.classList.contains('hidden')) {
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            } else {
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            }
+        }
+    </script>
 </body>
 </html>
